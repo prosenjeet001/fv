@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Internal CSS */
+        body {
+            background-color: #f8f9fa;
+        }
+        .contact-container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container contact-container">
+    <h2 class="text-center mb-4">Contact Us</h2>
+
+    <form id="contactForm" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" id="name">
+            <div class="error" id="nameError"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" id="email">
+            <div class="error" id="emailError"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Subject</label>
+            <input type="text" class="form-control" id="subject">
+            <div class="error" id="subjectError"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" id="message" rows="4"></textarea>
+            <div class="error" id="messageError"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Upload File (optional)</label>
+            <input type="file" class="form-control" id="fileUpload">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Submit</button>
+    </form>
+
+    <hr class="my-4">
+
+    <h5>Direct Contact Information</h5>
+    <p>Email: admin@archivebd.org</p>
+    <p>Phone: +880 1234-567890</p>
+</div>
+
+<script>
+    // Form Validation Script
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        let isValid = true;
+
+        // Clear previous errors
+        document.querySelectorAll('.error').forEach(el => el.textContent = "");
+
+        // Get form values
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        // Name Validation
+        if (name === "") {
+            document.getElementById('nameError').textContent = "Name is required.";
+            isValid = false;
+        }
+
+        // Email Validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email === "") {
+            document.getElementById('emailError').textContent = "Email is required.";
+            isValid = false;
+        } else if (!emailPattern.test(email)) {
+            document.getElementById('emailError').textContent = "Enter a valid email.";
+            isValid = false;
+        }
+
+        // Subject Validation
+        if (subject === "") {
+            document.getElementById('subjectError').textContent = "Subject is required.";
+            isValid = false;
+        }
+
+        // Message Validation
+        if (message === "") {
+            document.getElementById('messageError').textContent = "Message cannot be empty.";
+            isValid = false;
+        }
+
+        if (isValid) {
+            alert("Form submitted successfully!");
+            // Here you can add AJAX or backend submission code
+            document.getElementById('contactForm').reset();
+        }
+    });
+</script>
+
+</body>
+</html>
